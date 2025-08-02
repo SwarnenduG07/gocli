@@ -12,16 +12,20 @@ import (
 )
 
 type Config struct {
-	All      bool
-	Build    bool
-	Runtime  bool
-	Static   bool
-	Memory   bool
-	Network  bool
-	Output   string
-	Duration string
-	Watch    bool
-	CI       bool
+	All           bool
+	Build         bool
+	Runtime       bool
+	Static        bool
+	Memory        bool
+	Network       bool
+	DeepProfile   bool
+	Functions     bool
+	Loops         bool
+	Realtime      bool
+	Output        string
+	Duration      string
+	Watch         bool
+	CI            bool
 }
 
 func main() {
@@ -61,9 +65,29 @@ func main() {
 		}
 	}
 
-	if config.All {
-		fmt.Println("\n🚀 Running full performance analysis...")
-		result, err := analyzer.RunAnalysis(projectInfo, config)
+	if config.All || config.DeepProfile {
+		fmt.Println("\n🚀 Running comprehensive performance analysis...")
+		
+		if config.Realtime {
+			fmt.Println("📊 Real-time dashboard enabled")
+		}
+		
+		result, err := analyzer.RunAnalysis(projectInfo, analyzer.Config{
+			All:         config.All,
+			Build:       config.Build,
+			Runtime:     config.Runtime,
+			Static:      config.Static,
+			Memory:      config.Memory,
+			Network:     config.Network,
+			DeepProfile: config.DeepProfile,
+			Functions:   config.Functions,
+			Loops:       config.Loops,
+			Realtime:    config.Realtime,
+			Output:      config.Output,
+			Duration:    config.Duration,
+			Watch:       config.Watch,
+			CI:          config.CI,
+		})
 		if err != nil {
 			log.Fatal("❌ Error running analysis:", err)
 		}
@@ -71,6 +95,22 @@ func main() {
 		err = reporter.GenerateReport(result, config.Output)
 		if err != nil {
 			log.Fatal("❌ Error generating report:", err)
+		}
+		
+		// Display summary
+		if result.PerformanceReport != nil {
+			fmt.Println("\n📊 Performance Summary:")
+			fmt.Printf("  Functions tracked: %d\n", len(result.PerformanceReport.Functions))
+			fmt.Printf("  Loops tracked: %d\n", len(result.PerformanceReport.Loops))
+			fmt.Printf("  Total runtime: %v\n", result.Duration)
+			fmt.Printf("  Memory usage: %s\n", formatBytes(result.PerformanceReport.Memory.Current.HeapAlloc))
+			
+			if len(result.PerformanceReport.Recommendations) > 0 {
+				fmt.Println("\n💡 Recommendations:")
+				for _, rec := range result.PerformanceReport.Recommendations {
+					fmt.Printf("  • %s\n", rec)
+				}
+			}
 		}
 	} else {
 		if config.Build {
@@ -140,6 +180,13 @@ func parseFlags() Config {
 	flag.BoolVar(&config.Memory, "memory", false, "Memory profiling")
 	flag.BoolVar(&config.Network, "n", false, "Network analysis")
 	flag.BoolVar(&config.Network, "network", false, "Network analysis")
+	
+	// New comprehensive profiling flags
+	flag.BoolVar(&config.DeepProfile, "deep-profile", false, "Enable comprehensive deep profiling")
+	flag.BoolVar(&config.Functions, "functions", false, "Track function-level performance")
+	flag.BoolVar(&config.Loops, "loops", false, "Track loop performance")
+	flag.BoolVar(&config.Realtime, "realtime", false, "Show real-time performance dashboard")
+	
 	flag.StringVar(&config.Output, "output", "console", "Output format (console, json, html)")
 	flag.StringVar(&config.Duration, "duration", "10s", "Monitoring duration")
 	flag.BoolVar(&config.Watch, "watch", false, "Continuous monitoring")
@@ -148,9 +195,23 @@ func parseFlags() Config {
 	flag.Parse()
 
 	// If no specific flags, default to all
-	if !config.Build && !config.Runtime && !config.Static && !config.Memory && !config.Network {
+	if !config.Build && !config.Runtime && !config.Static && !config.Memory && !config.Network && !config.DeepProfile {
 		config.All = true
 	}
 
 	return config
+}
+
+// formatBytes formats bytes into human readable format
+func formatBytes(bytes uint64) string {
+	const unit = 1024
+	if bytes < unit {
+		return fmt.Sprintf("%d B", bytes)
+	}
+	div, exp := int64(unit), 0
+	for n := bytes / unit; n >= unit; n /= unit {
+		div *= unit
+		exp++
+	}
+	return fmt.Sprintf("%.1f %cB", float64(bytes)/float64(div), "KMGTPE"[exp])
 }
