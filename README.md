@@ -1,14 +1,22 @@
-# Performance Monitor (pmon)
+# Performance Monitor (pmon) - Enhanced Edition
 
-A CLI tool for monitoring and analyzing performance of local projects across different languages and frameworks.
+A CLI tool for monitoring and analyzing performance of local projects across different languages and frameworks, now with **extremely accurate RAM and CPU monitoring**.
 
-## Features
+## 🚀 Enhanced Features
 
 - 🔍 **Auto-detect project type** (JavaScript, Go, Python, Java)
 - 📊 **Framework-specific analysis** (React, Next.js, Vue.js, etc.)
 - ⚡ **Multiple analysis types** (Build, Runtime, Static, Memory, Network)
 - 📄 **Multiple output formats** (Console, JSON, HTML)
 - 🎯 **Actionable insights** and optimization recommendations
+
+### 🆕 **Enhanced System Monitoring**
+- 🖥️  **Detailed CPU monitoring**: Real-time usage, load averages, per-core metrics
+- 🧠 **Comprehensive memory tracking**: System RAM, swap, Go runtime, leak detection
+- 📈 **Process-level metrics**: Threads, file descriptors, memory usage
+- 🔄 **Real-time performance alerts** and trend analysis
+- 📊 **Interactive dashboards** with historical data
+- 🎯 **Intelligent recommendations** based on system behavior
 
 ## Installation
 
@@ -29,15 +37,28 @@ sudo mv pmon /usr/local/bin/
 ### Basic Commands
 
 ```bash
-# Run full analysis (recommended)
-pmon -a
+# Run enhanced analysis with detailed system monitoring (recommended)
+./pmon-enhanced -a
 
-# Run specific analysis
-pmon -b          # Build performance only
-pmon -r          # Runtime performance only
-pmon -s          # Static code analysis
-pmon -m          # Memory profiling
-pmon -n          # Network analysis
+# Run specific analysis with enhanced monitoring
+./pmon-enhanced -b          # Build performance with system metrics
+./pmon-enhanced -r          # Runtime performance with detailed CPU/RAM tracking
+./pmon-enhanced -s          # Static code analysis
+./pmon-enhanced -m          # Memory profiling with leak detection
+./pmon-enhanced -n          # Network analysis
+```
+
+### Enhanced Monitoring Options
+
+```bash
+# Detailed system monitoring with custom duration
+./pmon-enhanced -a --duration 30s
+
+# Memory leak detection and analysis
+./pmon-enhanced -m --duration 60s
+
+# Real-time performance dashboard
+./pmon-enhanced -a --realtime --duration 120s
 ```
 
 ### Output Formats
@@ -124,19 +145,27 @@ pmon -a --ci
 📍 Root Path: /path/to/your/project
 📦 Dependencies: 42 packages
 
-🚀 Running full performance analysis...
+🚀 Running enhanced performance analysis with detailed system monitoring...
 
-📊 Performance Analysis Report
-==============================
-🏗️  Build Metrics:
-  Build Time: 3.2s
-  Bundle Size: 2.45 MB
-  Dependencies: 42
+📊 Enhanced Performance Analysis Report
+========================================
+⏱️  Total Runtime: 10.5s
+🖥️  CPU Usage: Current 15.3% | Average 12.8% | Peak 18.7% | Trend: stable
+🧠 Memory Usage: Current 25.0% | Average 23.2% | Peak 26.1% (2.2 GB) | Trend: increasing
+📊 Load Average: 1min=1.25 | 5min=0.98 | 15min=0.76
+🔄 Functions Called: 156 | Slow Functions: 3 | Active Threads: 8
+🗑️  GC Pressure: low
 
-⚡ Runtime Metrics:
-  Startup Time: 150ms
-  Memory Usage: 45.2 MB
-  CPU Usage: 12.5%
+📈 Real-Time System Metrics:
+  CPU: 15.3% (User: 12.1%, System: 3.2%, IOWait: 0.8%)
+  Memory: 25.0% used (2.1 GB / 6.4 GB available)
+  Process: 8 threads, 64 FDs, 64.0 MB resident memory
+  Go Runtime: 1.0 MB heap, 15432 objects, 2.0% GC CPU
+
+💡 Top Performance Recommendations:
+  1. [HIGH] Slow Function: componentRender
+     Function has average execution time of 150ms
+     Action: Profile and optimize this function's implementation
 ```
 
 ## Contributing
