@@ -66,13 +66,14 @@ func main() {
 	}
 
 	if config.All || config.DeepProfile {
-		fmt.Println("\n🚀 Running comprehensive performance analysis...")
+		fmt.Println("\n🚀 Running enhanced performance analysis with detailed system monitoring...")
 		
 		if config.Realtime {
 			fmt.Println("📊 Real-time dashboard enabled")
 		}
 		
-		result, err := analyzer.RunAnalysis(projectInfo, analyzer.Config{
+		// Use enhanced analyzer for comprehensive monitoring
+		result, err := analyzer.RunEnhancedAnalysis(projectInfo, analyzer.Config{
 			All:         config.All,
 			Build:       config.Build,
 			Runtime:     config.Runtime,
@@ -89,28 +90,27 @@ func main() {
 			CI:          config.CI,
 		})
 		if err != nil {
-			log.Fatal("❌ Error running analysis:", err)
+			log.Fatal("❌ Error running enhanced analysis:", err)
 		}
 
-		err = reporter.GenerateReport(result, config.Output)
+		// Generate enhanced report
+		err = reporter.GenerateEnhancedReport(result, config.Output)
 		if err != nil {
-			log.Fatal("❌ Error generating report:", err)
+			log.Fatal("❌ Error generating enhanced report:", err)
 		}
 		
-		// Display summary
-		if result.PerformanceReport != nil {
-			fmt.Println("\n📊 Performance Summary:")
-			fmt.Printf("  Functions tracked: %d\n", len(result.PerformanceReport.Functions))
-			fmt.Printf("  Loops tracked: %d\n", len(result.PerformanceReport.Loops))
-			fmt.Printf("  Total runtime: %v\n", result.Duration)
-			fmt.Printf("  Memory usage: %s\n", formatBytes(result.PerformanceReport.Memory.Current.HeapAlloc))
-			
-			if len(result.PerformanceReport.Recommendations) > 0 {
-				fmt.Println("\n💡 Recommendations:")
-				for _, rec := range result.PerformanceReport.Recommendations {
-					fmt.Printf("  • %s\n", rec)
-				}
-			}
+		// The enhanced results are already displayed by the analyzer
+		fmt.Println("\n✅ Enhanced analysis complete!")
+		
+		// Display additional insights if available
+		if result.ComprehensiveReport != nil && result.ComprehensiveReport.PerformanceReport != nil {
+			perfReport := result.ComprehensiveReport.PerformanceReport
+			fmt.Printf("\n📈 Additional Insights:\n")
+			fmt.Printf("  Functions profiled: %d\n", len(perfReport.Functions))
+			fmt.Printf("  Loops profiled: %d\n", len(perfReport.Loops))
+			fmt.Printf("  Memory leaks detected: %d\n", len(perfReport.MemoryLeaks))
+			fmt.Printf("  GC collections: %d\n", len(perfReport.GCStats))
+			fmt.Printf("  Total analysis time: %v\n", result.Duration)
 		}
 	} else {
 		if config.Build {
