@@ -1,22 +1,16 @@
-# Performance Monitor (pmon) - Enhanced Edition
+# Performance Monitor (pmon)
 
-A CLI tool for monitoring and analyzing performance of local projects across different languages and frameworks, now with **extremely accurate RAM and CPU monitoring**.
+A CLI tool for monitoring and analyzing performance of local projects across different languages and frameworks.
 
-## 🚀 Enhanced Features
+## Features
 
-- 🔍 **Auto-detect project type** (JavaScript, Go, Python, Java)
-- 📊 **Framework-specific analysis** (React, Next.js, Vue.js, etc.)
-- ⚡ **Multiple analysis types** (Build, Runtime, Static, Memory, Network)
-- 📄 **Multiple output formats** (Console, JSON, HTML)
-- 🎯 **Actionable insights** and optimization recommendations
-
-### 🆕 **Enhanced System Monitoring**
-- 🖥️  **Detailed CPU monitoring**: Real-time usage, load averages, per-core metrics
-- 🧠 **Comprehensive memory tracking**: System RAM, swap, Go runtime, leak detection
-- 📈 **Process-level metrics**: Threads, file descriptors, memory usage
-- 🔄 **Real-time performance alerts** and trend analysis
-- 📊 **Interactive dashboards** with historical data
-- 🎯 **Intelligent recommendations** based on system behavior
+- Auto-detect project type (JavaScript, Go, Python, Java)
+- Framework-specific analysis (React, Next.js, Vue.js, etc.)
+- Multiple analysis types (Build, Runtime, Static, Memory, Network)
+- Multiple output formats (Console, JSON, HTML)
+- Actionable insights and optimization recommendations
+- Detailed CPU and memory monitoring
+- Real-time performance tracking
 
 ## Installation
 
@@ -34,57 +28,27 @@ sudo mv pmon /usr/local/bin/
 
 ## Usage
 
-### Basic Commands
+## Usage
 
 ```bash
-# Run enhanced analysis with detailed system monitoring (recommended)
+# Run full analysis (recommended)
 ./pmon-enhanced -a
 
-# Run specific analysis with enhanced monitoring
-./pmon-enhanced -b          # Build performance with system metrics
-./pmon-enhanced -r          # Runtime performance with detailed CPU/RAM tracking
+# Run specific analysis
+./pmon-enhanced -b          # Build performance
+./pmon-enhanced -r          # Runtime performance
 ./pmon-enhanced -s          # Static code analysis
-./pmon-enhanced -m          # Memory profiling with leak detection
+./pmon-enhanced -m          # Memory profiling
 ./pmon-enhanced -n          # Network analysis
-```
 
-### Enhanced Monitoring Options
+# Output formats
+pmon -a --output json       # JSON output
+pmon -a --output html       # HTML report
 
-```bash
-# Detailed system monitoring with custom duration
-./pmon-enhanced -a --duration 30s
-
-# Memory leak detection and analysis
-./pmon-enhanced -m --duration 60s
-
-# Real-time performance dashboard
-./pmon-enhanced -a --realtime --duration 120s
-```
-
-### Output Formats
-
-```bash
-# Console output (default)
-pmon -a
-
-# JSON output
-pmon -a --output json
-
-# HTML report
-pmon -a --output html
-```
-
-### Advanced Options
-
-```bash
-# Continuous monitoring
-pmon -a --watch
-
-# Set monitoring duration
-pmon -r --duration 30s
-
-# CI-friendly output
-pmon -a --ci
+# Advanced options
+pmon -a --duration 30s      # Set monitoring duration
+pmon -a --watch             # Continuous monitoring
+pmon -a --ci                # CI-friendly output
 ```
 
 ## Supported Projects
@@ -179,42 +143,3 @@ pmon -a --ci
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-JavaScript/Node.js:
-├── Bundle size analysis
-├── Dependency tree depth
-├── Unused code detection
-├── Performance bottlenecks
-└── Runtime profiling
-
-React Projects:
-├── Component render times
-├── State update performance
-├── Virtual DOM operations
-└── Hook optimization
-
-Next.js Projects:
-├── SSR/SSG performance
-├── Route optimization
-├── Image optimization
-└── API route performance
-
-pmon -a
-├── 1. Project Detection
-│ ├── Scan for package.json
-│ ├── Identify framework (React/Next.js/Vue/etc.)
-│ ├── Detect build tools (Webpack/Vite/etc.)
-│ └── Check for config files
-├── 2. Setup Monitoring
-│ ├── Install temporary monitoring tools
-│ ├── Inject performance hooks
-│ └── Setup profiling environment
-├── 3. Run Analysis
-│ ├── Static analysis (bundle, dependencies)
-│ ├── Build performance measurement
-│ ├── Runtime performance testing
-│ └── Resource usage monitoring
-└── 4. Generate Report
-├── Performance dashboard
-├── Recommendations
-└── Export options (JSON/HTML/PDF)
